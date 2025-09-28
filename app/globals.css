@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Grayscale base */
+  --background: #ffffff; /* White background */
+  --foreground: #111111; /* Almost black text */
+  --card: #f7f7f7; /* Light gray card */
+  --card-foreground: #111111;
+  --popover: #f7f7f7;
+  --popover-foreground: #111111;
+
+  /* Accent palette (pink + neon green) */
+  --primary: #E23389; /* Vibrant pink */
+  --primary-foreground: #ffffff;
+  --secondary: #DCE12B; /* Neon green-yellow */
+  --secondary-foreground: #111111;
+  --accent: #E23389; /* Pink reused for consistency */
+  --accent-foreground: #ffffff;
+
+  /* Muted / text states */
+  --muted: #e5e5e5; /* Neutral gray */
+  --muted-foreground: #555555; /* Medium gray */
+  --destructive: #ff4d4d; /* Alert red */
+  --destructive-foreground: #ffffff;
+
+  /* Borders, inputs, rings */
+  --border: #e0e0e0;
+  --input: #f2f2f2;
+  --ring: #E23389; /* Pink highlight */
+
+  /* Charts (pastel tones but linked to accent) */
+  --chart-1: #E23389; /* Pink */
+  --chart-2: #DCE12B; /* Greenish-yellow */
+  --chart-3: #999999; /* Mid-gray */
+  --chart-4: #666666; /* Dark gray */
+  --chart-5: #cccccc; /* Light gray */
+
+  /* Sidebar */
+  --sidebar: #f9f9f9;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #E23389;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #DCE12B;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #e0e0e0;
+  --sidebar-ring: #E23389;
+
+  /* Rounded corners */
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Dark grayscale base */
+  --background:#000000; /* Near black */
+  --foreground: #f5f5f5; /* White text */
+  --card: #1a1a1a;
+  --card-foreground: #f5f5f5;
+  --popover: #1a1a1a;
+  --popover-foreground: #f5f5f5;
+
+  /* Accents stay the same (pop even more in dark mode) */
+  --primary: #E23389;
+  --primary-foreground: #ffffff;
+  --secondary: #DCE12B;
+  --secondary-foreground: #111111;
+  --accent: #E23389;
+  --accent-foreground: #ffffff;
+
+  --muted: #222222;
+  --muted-foreground: #aaaaaa;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ffffff;
+
+  --border: #2a2a2a;
+  --input: #111111;
+  --ring: #E23389;
+
+  --chart-1: #E23389;
+  --chart-2: #DCE12B;
+  --chart-3: #999999;
+  --chart-4: #666666;
+  --chart-5: #cccccc;
+
+  --sidebar: #111111;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #E23389;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #DCE12B;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #E23389;
+}
+
+
+
+@theme inline {
+  /* Updated font configuration for Array and monospace fonts */
+  --font-sans: var(--font-array);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Custom typography styles for portfolio */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans text-balance;
+  }
+
+  .mono {
+    @apply font-mono;
+  }
+
+  /* Enhanced smooth scrolling with better mobile support */
+  html {
+    scroll-behavior: smooth;
+    /* Improve scrolling performance on mobile */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-fade-in {
+      animation: none;
+    }
+  }
+
+  /* Scroll-triggered fade-in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out;
+  }
+
+  /* Improved scroll offset for different screen sizes */
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  @media (max-width: 768px) {
+    section {
+      scroll-margin-top: 70px;
+    }
+  }
+
+  /* Custom selection colors */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Enhanced focus styles for accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Adding ticker animation styles */
+  .ticker-wrapper {
+    display: flex;
+    width: 100%;
+  }
+
+  .ticker-content {
+    display: flex;
+    animation: ticker-scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-text {
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--color-foreground);
+    margin-right: 4rem;
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Pause animation on hover for better UX */
+  .ticker-wrapper:hover .ticker-content {
+    animation-play-state: paused;
+  }
+
+  /* Responsive ticker text size */
+  @media (max-width: 768px) {
+    .ticker-text {
+      margin-right: 2rem;
+    }
+  }
+}
